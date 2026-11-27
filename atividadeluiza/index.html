@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0eef5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #493568;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7653a5;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #62438b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #493568;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Cadastro</h1>
+
+        <form id="formulario">
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" placeholder="Digite seu nome">
+
+            <label for="email">E-mail:</label>
+            <input type="text" id="email" placeholder="Digite seu e-mail">
+
+            <label for="idade">Idade:</label>
+            <input type="number" id="idade" placeholder="Digite sua idade">
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" placeholder="Digite sua senha">
+
+            <label for="confirmarSenha">Confirmar senha:</label>
+            <input type="password" id="confirmarSenha" placeholder="Confirme sua senha">
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        const formulario = document.getElementById("formulario");
+
+        formulario.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value;
+            const email = document.getElementById("email").value;
+            const idade = document.getElementById("idade").value;
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+            // Verificar campos vazios
+            if (nome.trim() === "" || email.trim() === "" ||
+                idade.trim() === "" || senha === "" ||
+                confirmarSenha === "") {
+
+                alert("Por favor, preencha todos os campos!");
+                return;
+            }
+
+            // Verificar formato do e-mail
+            const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!formatoEmail.test(email)) {
+                alert("Digite um e-mail válido!");
+                return;
+            }
+
+            // Verificar idade
+            if (Number(idade) <= 0 || !Number.isFinite(Number(idade))) {
+                alert("A idade deve ser um número maior que zero!");
+                return;
+            }
+
+            // Verificar tamanho da senha
+            if (senha.length < 6) {
+                alert("A senha deve possuir pelo menos 6 caracteres!");
+                return;
+            }
+
+            // Verificar confirmação da senha
+            if (senha !== confirmarSenha) {
+                alert("As senhas não são iguais!");
+                return;
+            }
+
+            // Se todas as validações forem aprovadas
+            alert("Cadastro realizado! Todos os dados foram preenchidos corretamente.");
+
+            formulario.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
